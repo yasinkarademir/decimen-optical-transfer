@@ -5,7 +5,7 @@ aktaran, fountain-coded QR tabanlı eğlencelik bir optik ışınlama aracı.
 
 - Ağ bağlantısı, backend, veritabanı, eşleşme veya hesap yoktur.
 - Payload cihazlar arasında ışıkla taşınır.
-- PNG, JPG ve animasyonlu GIF desteklenir.
+- PNG ve JPG desteklenir.
 - Tek sayfada **Yayınla**, **Oku** ve **Hız Düellosu** modları bulunur.
 - Proje Vite ile tamamen statik build üretir.
 
@@ -19,12 +19,12 @@ npm run dev
 Vite geliştirme sunucusu HTTPS kullanır. Gönderen ve alıcı cihazlarda aynı
 adresi açıp üstteki mod seçiciden rolü seç:
 
-1. Gönderen cihazda **Yayınla** moduna geç, bir görsel seç ve önizlemeyi
+1. Gönderen cihazda **Yayınla** moduna geç, bir PNG veya JPG seç ve önizlemeyi
    kontrol ettikten sonra **Işınlamayı başlat** düğmesine bas.
 2. Alıcı cihazda **Oku** moduna geç, **Kamerayı başlat** düğmesine dokun ve
    kamerayı hareketli QR koda doğrult.
 3. Görsel tamamlanınca hash doğrulanır, gelen baytlar bir `Blob` ve object URL
-   üzerinden gösterilir. GIF ise tarayıcıda kendiliğinden oynar.
+   üzerinden gösterilir.
 
 Eski `/send/` ve `/receive/` geliştirme adresleri birleşik sayfadaki ilgili
 moda yönlenir. Statik build yalnızca kök `index.html` üretir.
@@ -48,9 +48,7 @@ Verici ayarlarında 512 KB ve 2 MB payload limit profilleri bulunur. Seçilen
 görsel aktif limiti aşarsa yayın başlamaz ve limit açıkça gösterilir.
 
 PNG/JPG görseller isteğe bağlı olarak tarayıcı içinde, `canvas` kullanılarak
-otomatik küçültülebilir. GIF yeniden kodlandığında animasyonu kaybolacağı için
-GIF dosyalarında otomatik küçültme yapılmaz; bunun yerine daha küçük bir GIF
-seçilmesi istenir. Hiçbir dosya bir servise yüklenmez.
+otomatik küçültülebilir. Hiçbir dosya bir servise yüklenmez.
 
 ## Güvenli bağlam zorunluluğu
 
