@@ -44,7 +44,6 @@ export function createSenderController(): SenderController {
 
   const maxBytes = () => Number(cfgLimit.value);
   const limitLabel = () => `${Math.round(maxBytes() / 1024)} KB`;
-  const isGif = (file: File) => file.type === "image/gif" || /\.gif$/i.test(file.name);
 
   function stopStream(message?: string): void {
     generation++;
@@ -86,17 +85,21 @@ export function createSenderController(): SenderController {
     showPreview(file);
     clearError();
 
-    if (!file.type.startsWith("image/") && !/\.(png|jpe?g|gif)$/i.test(file.name)) {
-      showError("Yalnızca PNG, JPG veya GIF görselleri seçebilirsin.", false);
+    const supportedType =
+      file.type === "image/png" ||
+      file.type === "image/jpeg" ||
+      (!file.type && /\.(png|jpe?g)$/i.test(file.name));
+    if (!supportedType) {
+      showError("Yalnızca PNG veya JPG görselleri seçebilirsin.", false);
       specs.textContent = "Geçersiz dosya türü.";
       return;
     }
     if (file.size > maxBytes()) {
       originalOversizeFile = file;
-      const gifNote = isGif(file)
-        ? " Animasyonu bozmamak için GIF otomatik küçültülemez."
-        : " İstersen otomatik küçültebilirsin.";
-      showError(`Dosya çok büyük, ${limitLabel()}'ı aşamaz.${gifNote}`, !isGif(file));
+      showError(
+        `Dosya çok büyük, ${limitLabel()}'ı aşamaz. İstersen otomatik küçültebilirsin.`,
+        true,
+      );
       specs.textContent = "Daha küçük bir dosya seç veya payload limitini değiştir.";
       return;
     }
@@ -123,7 +126,7 @@ export function createSenderController(): SenderController {
   async function resizeToLimit(file: File): Promise<File> {
     const image = await loadImage(file);
     const limit = maxBytes();
-    const mime = file.type === "image/jpeg" || file.type === "image/webp" ? file.type : "image/png";
+    const mime = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
     let scale = Math.min(0.92, Math.sqrt(limit / file.size) * 0.9);
     let quality = 0.88;
     let latest: Blob | null = null;
@@ -272,7 +275,7 @@ export function createSenderController(): SenderController {
   });
 
   resizeBtn.addEventListener("click", async () => {
-    if (!originalOversizeFile || isGif(originalOversizeFile)) return;
+    if (!originalOversizeFile) return;
     resizeBtn.disabled = true;
     resizeBtn.textContent = "Küçültülüyor…";
     try {

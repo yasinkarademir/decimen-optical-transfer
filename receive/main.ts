@@ -273,15 +273,10 @@ export function createReceiverController(): ReceiverController {
   }
 
   function detectMime(payload: Uint8Array): string {
-    if (payload[0] === 0x47 && payload[1] === 0x49 && payload[2] === 0x46) return "image/gif";
     if (payload[0] === 0x89 && payload[1] === 0x50 && payload[2] === 0x4e && payload[3] === 0x47) {
       return "image/png";
     }
     if (payload[0] === 0xff && payload[1] === 0xd8 && payload[2] === 0xff) return "image/jpeg";
-    if (
-      payload[0] === 0x52 && payload[1] === 0x49 && payload[2] === 0x46 && payload[3] === 0x46 &&
-      payload[8] === 0x57 && payload[9] === 0x45 && payload[10] === 0x42 && payload[11] === 0x50
-    ) return "image/webp";
     return "application/octet-stream";
   }
 
